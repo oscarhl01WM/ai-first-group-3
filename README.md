@@ -16,6 +16,26 @@ If Python 3 is unavailable, Ruby with WEBrick can be used instead: `ruby --disab
 
 Open `http://localhost:8000/apps/web/`. Serve the repository root so the page can load the mock JSON files. The demo uses a fixed 18 November 2026 reference date to make freshness states reproducible. It keeps plan inputs only in the page session. The weekly schedule, whole-package purchase estimate, leftover display, and store calculations are frontend demonstrations, not the proposed production planning service. Data contracts and v1 JSON Schemas are documented in [data/mock](data/mock/README.md).
 
+## Local recipe-generation API
+
+The Node.js API uses built-in HTTP and `fetch`; it adds no runtime packages. In a second terminal, set the key on the server process and start it from the repository root:
+
+```powershell
+$env:OPENAI_API_KEY = "your-key"
+$env:OPENAI_MODEL = "gpt-4o-mini"
+node apps/api/src/server.mjs
+```
+
+`OPENAI_MODEL` is optional and defaults to `gpt-4o-mini`. Keep `OPENAI_API_KEY` in the server environment; do not put it in frontend files. `PRODUCTS_CATALOG_PATH` can point to a replacement JSON catalog that follows `products.schema.json`; the default is `data/mock/products.json`.
+
+The endpoint is `POST http://127.0.0.1:3000/api/weekly-plans`. Its JSON body contains `weeklyBudget`, `peoplePerMeal`, `days` (integer indices 0 Monday through 6 Sunday), `mealTypes`, and `dietaryPreference`. It returns `recipeCatalog` (a document matching `recipes.schema.json`) plus `schedule` entries linking `dayIndex`, `dayName`, `mealType`, and `recipeId`. The API does not calculate or guarantee a total cost; budget is guidance to the model, and mock price observations remain synthetic.
+
+Run the API tests without an API key or external model call:
+
+```powershell
+node --test-isolation=none --test apps/api/test/weekly-plans.test.mjs
+```
+
 ### Project documentation
 
 - [Product context](docs/product-context.md): problem and journeys.
