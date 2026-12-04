@@ -133,4 +133,14 @@ CSV is a staging format for scraped observations, not the canonical recipe catal
 observation_id,product_id,source_id,store_id,branch_id,external_product_id,product_name,ingredient_id,ingredient_match_status,package_amount,package_unit,currency,price_crc,promotion_price_crc,promotion_starts_at,promotion_ends_at,promotion_conditions,captured_at_utc,source_url,capture_method,review_status,eligible_for_estimate
 ```
 
+## Products contract v2: variable-weight prices
+
+`products-v2.schema.json` adds variable-weight products without changing the v1 schema or fixture. A v2 document has `schemaVersion: 2`. The prototype uses the real-price v2 catalog for provisional estimates, including pending observations and mappings at the user's request; this does not change their review state or authorize production use.
+
+Each product has a `saleType` of `fixed-package` or `variable-weight`. For a fixed package, `package` still contains its actual amount and unit, and `nominalCount` is null. For a variable-weight item, `package` is null: its weight and final checkout cost are unknown. `nominalCount` may describe a count stated by the retailer, such as a carton of 30 eggs; it does not imply a known weight or carton price.
+
+Each observation has a `priceBasis` of `package` or `kilogram`, matching the product's sale type. `priceCrc` and any promotional price refer to that basis: for example, 1,390 CRC per kilogram is not the price of a carton. Per-kilogram prices may include fractional colones if the source publishes them; fixed-package prices remain whole colones. Promotion dates and conditions have the same meaning as in v1.
+
+JSON Schema cannot enforce references between product and observation arrays. Validation must additionally enforce matching source and branch, `priceBasis` versus `saleType`, a weight-compatible canonical ingredient unit, unique IDs, and the review and eligibility rules above. The prototype estimates variable-weight costs from the recipe's required grams; it does not claim this is an exact checkout total or know purchase increments. For eggs it requires the user to supply an estimated carton weight instead of converting counts to weight implicitly. A v2 observation may remain pending and ineligible even when its structure is valid.
+
 If product identity/package data already exists, the importer can accept only product IDs and observation columns. V1 estimate math assumes fixed, purchasable packages (including count-based packages); defer loose/variable-weight items until their purchase increments and price basis are explicitly modeled. Validate positive package amount, supported unit, positive integer CRC price, timestamp, known store/source, duplicate observation IDs, and explicit ingredient mapping/review state. Preserve unmapped scraped products in a review queue; do not guess their ingredient ID.

@@ -1,0 +1,175 @@
+{
+  "description": "No demuestra identidad del SKU en las tres tiendas. Requiere revisión.",
+  "matches": [
+    {
+      "ingredientId": "shortening",
+      "alimento": "Manteca vegetal",
+      "autoProductId": "am-moravia-4389067f-3e23-44e5-8e38-18d672ed5054",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4019522",
+          "sourceUrl": "https://www.walmart.co.cr/manteca-clover-vegetal-sin-colesterol-460-g-2/p"
+        },
+        "masxmenos": {
+          "externalId": "4019522",
+          "sourceUrl": "https://www.masxmenos.cr/manteca-clover-vegetal-sin-colesterol-460-g-2/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "margarine",
+      "alimento": "Margarina",
+      "autoProductId": "am-moravia-734d1a1e-2f1f-4c2e-8c7c-368f4256915b",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4116886",
+          "sourceUrl": "https://www.walmart.co.cr/margarina-numar-premium-barra-125-g-unidad-9744-6-1/p"
+        },
+        "masxmenos": {
+          "externalId": "4116886",
+          "sourceUrl": "https://www.masxmenos.cr/margarina-numar-premium-barra-125-g-unidad-9744-6-1/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "sugar",
+      "alimento": "Azúcar",
+      "autoProductId": "am-moravia-ece378ea-ccf3-451d-92bd-290f2e7d585d",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4016323",
+          "sourceUrl": "https://www.walmart.co.cr/azucar-victoria-refinada-1000gr/p"
+        },
+        "masxmenos": {
+          "externalId": "4016323",
+          "sourceUrl": "https://www.masxmenos.cr/azucar-victoria-refinada-1000gr/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "cereal",
+      "alimento": "Cereal",
+      "autoProductId": "am-moravia-ae461c9f-bd69-ec11-8943-00224809c30f",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4052102",
+          "sourceUrl": "https://www.walmart.co.cr/cereal-kelloggs-corn-flakes-sabor-original-500-g-1/p"
+        },
+        "masxmenos": {
+          "externalId": "4052102",
+          "sourceUrl": "https://www.masxmenos.cr/cereal-kelloggs-corn-flakes-sabor-original-500-g-1/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "salt",
+      "alimento": "Sal",
+      "autoProductId": "am-moravia-7c11a6c5-7102-4c65-a9be-a8b37f368afa",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4018912",
+          "sourceUrl": "https://www.walmart.co.cr/sal-sol-refinada-yodada-bolsa-500gr/p"
+        },
+        "masxmenos": {
+          "externalId": "4018912",
+          "sourceUrl": "https://www.masxmenos.cr/sal-sol-refinada-yodada-bolsa-500gr/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "rice",
+      "alimento": "Arroz",
+      "autoProductId": "am-moravia-120dd829-dff5-428c-b85a-0d5259594ab9",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4018921",
+          "sourceUrl": "https://www.walmart.co.cr/arroz-tio-pelon-99-grano-entero-4000-g/p"
+        },
+        "masxmenos": {
+          "externalId": "4018921",
+          "sourceUrl": "https://www.masxmenos.cr/arroz-tio-pelon-99-grano-entero-4000-g/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "corn-flour",
+      "alimento": "Harina de maíz",
+      "autoProductId": "am-moravia-a3375eb0-be2e-ed11-9db1-0022480b6ea6",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4062109",
+          "sourceUrl": "https://www.walmart.co.cr/harina-maseca-de-maiz-extra-suave-820gr-2/p"
+        },
+        "masxmenos": {
+          "externalId": "4062109",
+          "sourceUrl": "https://www.masxmenos.cr/harina-maseca-de-maiz-extra-suave-820gr-2/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "tomato-sauce",
+      "alimento": "Salsa de tomate",
+      "autoProductId": "am-moravia-95e30032-1cf1-44b6-9fbf-cc7db3bedd56",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4014121",
+          "sourceUrl": "https://www.walmart.co.cr/salsa-heinz-ketchup-567gr/p"
+        },
+        "masxmenos": {
+          "externalId": "4014121",
+          "sourceUrl": "https://www.masxmenos.cr/salsa-heinz-ketchup-567gr/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "tomato-sauce",
+      "alimento": "Salsa de tomate",
+      "autoProductId": "am-moravia-55864538-5a61-4f4e-95b0-1c2207a4ba26",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4016024",
+          "sourceUrl": "https://www.walmart.co.cr/salsa-de-tomate-banquete-700-g-0/p"
+        },
+        "masxmenos": {
+          "externalId": "4016024",
+          "sourceUrl": "https://www.masxmenos.cr/salsa-de-tomate-banquete-700-g-0/p"
+        }
+      }
+    },
+    {
+      "ingredientId": "natilla",
+      "alimento": "Natilla",
+      "autoProductId": "am-moravia-70d1e558-514d-48f2-9ee6-1e24824c9e4a",
+      "candidateMatchStatus": "pending",
+      "identidad": "Coincidencia preliminar por nombre, marca y presentación; EAN de Auto Mercado no verificado.",
+      "otherStores": {
+        "walmart": {
+          "externalId": "4013210",
+          "sourceUrl": "https://www.walmart.co.cr/natilla-coronado-zarcero-con-sal-doy-pack-650gr-2/p"
+        },
+        "masxmenos": {
+          "externalId": "4013210",
+          "sourceUrl": "https://www.masxmenos.cr/natilla-coronado-zarcero-con-sal-doy-pack-650gr-2/p"
+        }
+      }
+    }
+  ]
+}
