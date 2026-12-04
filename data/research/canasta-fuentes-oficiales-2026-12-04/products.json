@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "munch-cr-oficial-auto-moravia-2026-12-04",
+  "currency": "CRC",
+  "isSynthetic": false,
+  "fixtureAsOf": "2026-12-04T14:34:28Z",
+  "ingredients": [
+    {
+      "id": "shortening",
+      "name": "Manteca vegetal",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "margarine",
+      "name": "Margarina",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "sugar",
+      "name": "Azúcar",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "cereal",
+      "name": "Cereal",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "salt",
+      "name": "Sal",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "rice",
+      "name": "Arroz",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "corn-flour",
+      "name": "Harina de maíz",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "tomato-sauce",
+      "name": "Salsa de tomate",
+      "canonicalUnit": "g"
+    },
+    {
+      "id": "natilla",
+      "name": "Natilla",
+      "canonicalUnit": "g"
+    }
+  ],
+  "sources": [
+    {
+      "id": "automercado-manual",
+      "name": "Auto Mercado, captura pendiente de revisión",
+      "kind": "manual",
+      "baseUrl": "https://automercado.cr"
+    }
+  ],
+  "stores": [
+    {
+      "id": "automercado",
+      "name": "Auto Mercado"
+    }
+  ],
+  "branches": [
+    {
+      "id": "automercado-moravia",
+      "storeId": "automercado",
+      "name": "AM Moravia",
+      "region": "San José"
+    }
+  ],
+  "products": [
+    {
+      "id": "am-moravia-4389067f-3e23-44e5-8e38-18d672ed5054",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "4389067f-3e23-44e5-8e38-18d672ed5054",
+      "name": "MANTECA VEGETAL CLOVER",
+      "ingredientId": "shortening",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 460,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/manteca-vegetal-clover/id/4389067f-3e23-44e5-8e38-18d672ed5054",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-734d1a1e-2f1f-4c2e-8c7c-368f4256915b",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "734d1a1e-2f1f-4c2e-8c7c-368f4256915b",
+      "name": "MARGARINA BARRA NUMAR",
+      "ingredientId": "margarine",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 125,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/margarina-barra-numar/id/734d1a1e-2f1f-4c2e-8c7c-368f4256915b",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-ece378ea-ccf3-451d-92bd-290f2e7d585d",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "ece378ea-ccf3-451d-92bd-290f2e7d585d",
+      "name": "AZUCAR REFINADA VICTORIA paquete 1000 g",
+      "ingredientId": "sugar",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 1000,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/azucar-refinada-victoria-paquete-1000-g/id/ece378ea-ccf3-451d-92bd-290f2e7d585d",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-ae461c9f-bd69-ec11-8943-00224809c30f",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "ae461c9f-bd69-ec11-8943-00224809c30f",
+      "name": "CEREAL CORN FLAKES KELLOGGS caja 500 g",
+      "ingredientId": "cereal",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/cereal-corn-flakes-kelloggs-caja-500-g/id/ae461c9f-bd69-ec11-8943-00224809c30f",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-7c11a6c5-7102-4c65-a9be-a8b37f368afa",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "7c11a6c5-7102-4c65-a9be-a8b37f368afa",
+      "name": "SAL REFINADA SOL",
+      "ingredientId": "salt",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/sal-refinada-sol/id/7c11a6c5-7102-4c65-a9be-a8b37f368afa",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-120dd829-dff5-428c-b85a-0d5259594ab9",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "120dd829-dff5-428c-b85a-0d5259594ab9",
+      "name": "ARROZ BLANCO 99% TIO PELON paquete 4000 g",
+      "ingredientId": "rice",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 4000,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/arroz-blanco-99%2525-tio-pelon-paquete-4000-g/id/120dd829-dff5-428c-b85a-0d5259594ab9",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-a3375eb0-be2e-ed11-9db1-0022480b6ea6",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "a3375eb0-be2e-ed11-9db1-0022480b6ea6",
+      "name": "HARINA MAIZ EXTRA SUAVE MASECA paquete 820 g",
+      "ingredientId": "corn-flour",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 820,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/harina-maiz-extra-suave-maseca-paquete-820-g/id/a3375eb0-be2e-ed11-9db1-0022480b6ea6",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-95e30032-1cf1-44b6-9fbf-cc7db3bedd56",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "95e30032-1cf1-44b6-9fbf-cc7db3bedd56",
+      "name": "SALSA TOMATE KETCHUP SQUEEZE HEINZ envase 567 g",
+      "ingredientId": "tomato-sauce",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 567,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/salsa-tomate-ketchup-squeeze-heinz-envase-567-g/id/95e30032-1cf1-44b6-9fbf-cc7db3bedd56",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-55864538-5a61-4f4e-95b0-1c2207a4ba26",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "55864538-5a61-4f4e-95b0-1c2207a4ba26",
+      "name": "SALSA TOMATE BANQUETE envase 700 g",
+      "ingredientId": "tomato-sauce",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 700,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/salsa-tomate-banquete-envase-700-g/id/55864538-5a61-4f4e-95b0-1c2207a4ba26",
+      "isSynthetic": false
+    },
+    {
+      "id": "am-moravia-70d1e558-514d-48f2-9ee6-1e24824c9e4a",
+      "storeId": "automercado",
+      "branchId": "automercado-moravia",
+      "sourceId": "automercado-manual",
+      "externalId": "70d1e558-514d-48f2-9ee6-1e24824c9e4a",
+      "name": "NATILLA CON SAL ZARCERO paquete 650 g",
+      "ingredientId": "natilla",
+      "ingredientMatchStatus": "pending",
+      "package": {
+        "amount": 650,
+        "unit": "g"
+      },
+      "sourceUrl": "https://automercado.cr/p/natilla-con-sal-zarcero-paquete-650-g/id/70d1e558-514d-48f2-9ee6-1e24824c9e4a",
+      "isSynthetic": false
+    }
+  ],
+  "priceObservations": [
+    {
+      "id": "price-4389067f-3e23-44e5-8e38-18d672ed5054-20261204",
+      "productId": "am-moravia-4389067f-3e23-44e5-8e38-18d672ed5054",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:30Z",
+      "currency": "CRC",
+      "priceCrc": 700,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/manteca-vegetal-clover/id/4389067f-3e23-44e5-8e38-18d672ed5054",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-734d1a1e-2f1f-4c2e-8c7c-368f4256915b-20261204",
+      "productId": "am-moravia-734d1a1e-2f1f-4c2e-8c7c-368f4256915b",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:30Z",
+      "currency": "CRC",
+      "priceCrc": 245,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/margarina-barra-numar/id/734d1a1e-2f1f-4c2e-8c7c-368f4256915b",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-ece378ea-ccf3-451d-92bd-290f2e7d585d-20261204",
+      "productId": "am-moravia-ece378ea-ccf3-451d-92bd-290f2e7d585d",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:30Z",
+      "currency": "CRC",
+      "priceCrc": 855,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/azucar-refinada-victoria-paquete-1000-g/id/ece378ea-ccf3-451d-92bd-290f2e7d585d",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-ae461c9f-bd69-ec11-8943-00224809c30f-20261204",
+      "productId": "am-moravia-ae461c9f-bd69-ec11-8943-00224809c30f",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:31Z",
+      "currency": "CRC",
+      "priceCrc": 3000,
+      "promotion": {
+        "priceCrc": 2730,
+        "startsAt": "2026-11-27T06:00:00Z",
+        "endsAt": "2026-12-31T06:00:00Z",
+        "conditions": null
+      },
+      "sourceUrl": "https://automercado.cr/p/cereal-corn-flakes-kelloggs-caja-500-g/id/ae461c9f-bd69-ec11-8943-00224809c30f",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-7c11a6c5-7102-4c65-a9be-a8b37f368afa-20261204",
+      "productId": "am-moravia-7c11a6c5-7102-4c65-a9be-a8b37f368afa",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:31Z",
+      "currency": "CRC",
+      "priceCrc": 550,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/sal-refinada-sol/id/7c11a6c5-7102-4c65-a9be-a8b37f368afa",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-120dd829-dff5-428c-b85a-0d5259594ab9-20261204",
+      "productId": "am-moravia-120dd829-dff5-428c-b85a-0d5259594ab9",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:33Z",
+      "currency": "CRC",
+      "priceCrc": 3730,
+      "promotion": {
+        "priceCrc": 3170,
+        "startsAt": "2026-12-04T06:00:00Z",
+        "endsAt": "2027-01-05T06:00:00Z",
+        "conditions": null
+      },
+      "sourceUrl": "https://automercado.cr/p/arroz-blanco-99%2525-tio-pelon-paquete-4000-g/id/120dd829-dff5-428c-b85a-0d5259594ab9",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-a3375eb0-be2e-ed11-9db1-0022480b6ea6-20261204",
+      "productId": "am-moravia-a3375eb0-be2e-ed11-9db1-0022480b6ea6",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:35Z",
+      "currency": "CRC",
+      "priceCrc": 2060,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/harina-maiz-extra-suave-maseca-paquete-820-g/id/a3375eb0-be2e-ed11-9db1-0022480b6ea6",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-95e30032-1cf1-44b6-9fbf-cc7db3bedd56-20261204",
+      "productId": "am-moravia-95e30032-1cf1-44b6-9fbf-cc7db3bedd56",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:35Z",
+      "currency": "CRC",
+      "priceCrc": 1940,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/salsa-tomate-ketchup-squeeze-heinz-envase-567-g/id/95e30032-1cf1-44b6-9fbf-cc7db3bedd56",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-55864538-5a61-4f4e-95b0-1c2207a4ba26-20261204",
+      "productId": "am-moravia-55864538-5a61-4f4e-95b0-1c2207a4ba26",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:29:35Z",
+      "currency": "CRC",
+      "priceCrc": 2240,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/salsa-tomate-banquete-envase-700-g/id/55864538-5a61-4f4e-95b0-1c2207a4ba26",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    },
+    {
+      "id": "price-70d1e558-514d-48f2-9ee6-1e24824c9e4a-20261204",
+      "productId": "am-moravia-70d1e558-514d-48f2-9ee6-1e24824c9e4a",
+      "sourceId": "automercado-manual",
+      "branchId": "automercado-moravia",
+      "capturedAt": "2026-12-04T14:32:48Z",
+      "currency": "CRC",
+      "priceCrc": 2060,
+      "promotion": null,
+      "sourceUrl": "https://automercado.cr/p/natilla-con-sal-zarcero-paquete-650-g/id/70d1e558-514d-48f2-9ee6-1e24824c9e4a",
+      "captureMethod": "manual",
+      "reviewStatus": "pending",
+      "eligibleForEstimate": false,
+      "isSynthetic": false
+    }
+  ]
+}

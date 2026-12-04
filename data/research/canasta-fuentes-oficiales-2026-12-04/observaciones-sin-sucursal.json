@@ -1,0 +1,366 @@
+{
+  "description": "Observaciones oficiales para revisión, con sucursal no identificada. No cargar al frontend ni asumir precio nacional.",
+  "currency": "CRC",
+  "observations": [
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "shortening",
+      "externalId": "4019522",
+      "sku": "11080",
+      "ean": "0751963212107",
+      "name": "Manteca Clover vegetal sin colesterol - 460 g",
+      "package": {
+        "amount": 460,
+        "unit": "g"
+      },
+      "priceCrc": 590,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:17Z",
+      "sourceUrl": "https://www.walmart.co.cr/manteca-clover-vegetal-sin-colesterol-460-g-2/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "shortening",
+      "externalId": "4019522",
+      "sku": "11080",
+      "ean": "0751963212107",
+      "name": "Manteca Clover vegetal sin colesterol - 460 g",
+      "package": {
+        "amount": 460,
+        "unit": "g"
+      },
+      "priceCrc": 600,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:23Z",
+      "sourceUrl": "https://www.masxmenos.cr/manteca-clover-vegetal-sin-colesterol-460-g-2/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "margarine",
+      "externalId": "4116886",
+      "sku": "108319",
+      "ean": "0751963110205",
+      "name": "Margarina Numar Premium Barra 125 g Unidad",
+      "package": {
+        "amount": 125,
+        "unit": "g"
+      },
+      "priceCrc": 300,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:28:12Z",
+      "sourceUrl": "https://www.walmart.co.cr/margarina-numar-premium-barra-125-g-unidad-9744-6-1/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "margarine",
+      "externalId": "4116886",
+      "sku": "108319",
+      "ean": "0751963110205",
+      "name": "Margarina Numar Premium Barra 125 g Unidad",
+      "package": {
+        "amount": 125,
+        "unit": "g"
+      },
+      "priceCrc": 310,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:29:19Z",
+      "sourceUrl": "https://www.masxmenos.cr/margarina-numar-premium-barra-125-g-unidad-9744-6-1/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "sugar",
+      "externalId": "4016323",
+      "sku": "7117",
+      "ean": "7441010300019",
+      "name": "Azúcar Victoria Refinada - 1kg",
+      "package": {
+        "amount": 1000,
+        "unit": "g"
+      },
+      "priceCrc": 860,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:28:05Z",
+      "sourceUrl": "https://www.walmart.co.cr/azucar-victoria-refinada-1000gr/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "sugar",
+      "externalId": "4016323",
+      "sku": "7117",
+      "ean": "7441010300019",
+      "name": "Azúcar Victoria Refinada - 1kg",
+      "package": {
+        "amount": 1000,
+        "unit": "g"
+      },
+      "priceCrc": 860,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:29:12Z",
+      "sourceUrl": "https://www.masxmenos.cr/azucar-victoria-refinada-1000gr/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "cereal",
+      "externalId": "4052102",
+      "sku": "43536",
+      "ean": "7501008041000",
+      "name": "Cereal Kelloggs Corn Flakes - 500 g",
+      "package": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "priceCrc": 2850,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:28:03Z",
+      "sourceUrl": "https://www.walmart.co.cr/cereal-kelloggs-corn-flakes-sabor-original-500-g-1/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "cereal",
+      "externalId": "4052102",
+      "sku": "43536",
+      "ean": "7501008041000",
+      "name": "Cereal Kelloggs Corn Flakes - 500 g",
+      "package": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "priceCrc": 2880,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:29:12Z",
+      "sourceUrl": "https://www.masxmenos.cr/cereal-kelloggs-corn-flakes-sabor-original-500-g-1/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "salt",
+      "externalId": "4018912",
+      "sku": "10467",
+      "ean": "7441003600102",
+      "name": "Sal Sol refinada con yodo y fluor bolsa - 500 g",
+      "package": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "priceCrc": 450,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:28:16Z",
+      "sourceUrl": "https://www.walmart.co.cr/sal-sol-refinada-yodada-bolsa-500gr/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "salt",
+      "externalId": "4018912",
+      "sku": "10467",
+      "ean": "7441003600102",
+      "name": "Sal Sol refinada con yodo y fluor bolsa - 500 g",
+      "package": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "priceCrc": 450,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:29:20Z",
+      "sourceUrl": "https://www.masxmenos.cr/sal-sol-refinada-yodada-bolsa-500gr/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "rice",
+      "externalId": "4018921",
+      "sku": "10476",
+      "ean": "7441006002279",
+      "name": "Arroz Tío Pelón 99% grano entero - 4000 g",
+      "package": {
+        "amount": 4000,
+        "unit": "g"
+      },
+      "priceCrc": 3200,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:27:52Z",
+      "sourceUrl": "https://www.walmart.co.cr/arroz-tio-pelon-99-grano-entero-4000-g/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "rice",
+      "externalId": "4018921",
+      "sku": "10476",
+      "ean": "7441006002279",
+      "name": "Arroz Tío Pelón 99% grano entero - 4000 g",
+      "package": {
+        "amount": 4000,
+        "unit": "g"
+      },
+      "priceCrc": 3200,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:29:05Z",
+      "sourceUrl": "https://www.masxmenos.cr/arroz-tio-pelon-99-grano-entero-4000-g/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "corn-flour",
+      "externalId": "4062109",
+      "sku": "53542",
+      "ean": "7441000726966",
+      "name": "Harina Maseca De Maíz Extra Suave - 820g",
+      "package": {
+        "amount": 820,
+        "unit": "g"
+      },
+      "priceCrc": 1820,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:17Z",
+      "sourceUrl": "https://www.walmart.co.cr/harina-maseca-de-maiz-extra-suave-820gr-2/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "corn-flour",
+      "externalId": "4062109",
+      "sku": "53542",
+      "ean": "7441000726966",
+      "name": "Harina Maseca De Maíz Extra Suave - 820g",
+      "package": {
+        "amount": 820,
+        "unit": "g"
+      },
+      "priceCrc": 1820,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:23Z",
+      "sourceUrl": "https://www.masxmenos.cr/harina-maseca-de-maiz-extra-suave-820gr-2/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "tomato-sauce",
+      "externalId": "4014121",
+      "sku": "7426",
+      "ean": "0013000000765",
+      "name": "Salsa de Tomate Kétchup Heinz Squeeze - 567 g",
+      "package": {
+        "amount": 567,
+        "unit": "g"
+      },
+      "priceCrc": 1760,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:19Z",
+      "sourceUrl": "https://www.walmart.co.cr/salsa-heinz-ketchup-567gr/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "tomato-sauce",
+      "externalId": "4014121",
+      "sku": "7426",
+      "ean": "0013000000765",
+      "name": "Salsa de Tomate Kétchup Heinz Squeeze - 567 g",
+      "package": {
+        "amount": 567,
+        "unit": "g"
+      },
+      "priceCrc": 1800,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:24Z",
+      "sourceUrl": "https://www.masxmenos.cr/salsa-heinz-ketchup-567gr/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "tomato-sauce",
+      "externalId": "4016024",
+      "sku": "6826",
+      "ean": "0735051001583",
+      "name": "Salsa De Tomate Banquete - 700 g",
+      "package": {
+        "amount": 700,
+        "unit": "g"
+      },
+      "priceCrc": 1690,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:19Z",
+      "sourceUrl": "https://www.walmart.co.cr/salsa-de-tomate-banquete-700-g-0/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "tomato-sauce",
+      "externalId": "4016024",
+      "sku": "6826",
+      "ean": "0735051001583",
+      "name": "Salsa De Tomate Banquete - 700 g",
+      "package": {
+        "amount": 700,
+        "unit": "g"
+      },
+      "priceCrc": 1560,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:30:24Z",
+      "sourceUrl": "https://www.masxmenos.cr/salsa-de-tomate-banquete-700-g-0/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "walmart",
+      "branch": null,
+      "ingredientId": "natilla",
+      "externalId": "4013210",
+      "sku": "4436",
+      "ean": "7441013501239",
+      "name": "Natilla Zarcero Con Sal Doypack - 650g",
+      "package": {
+        "amount": 650,
+        "unit": "g"
+      },
+      "priceCrc": 1800,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:28:16Z",
+      "sourceUrl": "https://www.walmart.co.cr/natilla-coronado-zarcero-con-sal-doy-pack-650gr-2/p",
+      "reviewStatus": "pending"
+    },
+    {
+      "store": "masxmenos",
+      "branch": null,
+      "ingredientId": "natilla",
+      "externalId": "4013210",
+      "sku": "4436",
+      "ean": "7441013501239",
+      "name": "Natilla Zarcero Con Sal Doypack - 650g",
+      "package": {
+        "amount": 650,
+        "unit": "g"
+      },
+      "priceCrc": 1800,
+      "discountPriceCrc": null,
+      "capturedAt": "2026-12-04T14:29:19Z",
+      "sourceUrl": "https://www.masxmenos.cr/natilla-coronado-zarcero-con-sal-doy-pack-650gr-2/p",
+      "reviewStatus": "pending"
+    }
+  ]
+}
