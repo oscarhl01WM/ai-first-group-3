@@ -21,13 +21,13 @@ const scenarios = [
   }
 ];
 
-function fakeModelOutput(input) {
+function fakeModelOutput(input, ingredientIdOverride) {
   const request = input.request;
   const recipeByIngredient = input.productCatalog.ingredients;
   const occasionPairs = request.days.flatMap(day => request.mealTypes.map(mealType => ({ dayIndex: day.dayIndex, mealType })));
   const recipes = occasionPairs.map((occasion, index) => {
     const preference = request.dietaryPreference;
-    const ingredientId = preference === "vegan" ? "beans" : preference === "vegetarian" ? "egg" : "chicken";
+    const ingredientId = ingredientIdOverride || (preference === "vegan" ? "beans" : preference === "vegetarian" ? "egg" : "chicken");
     const ingredient = recipeByIngredient.find(item => item.id === ingredientId);
     return {
       id: "recipe-" + index,
@@ -70,6 +70,51 @@ test("el catálogo mock cumple products.schema.json y contiene ingredientes util
   assert.equal(context.ingredients.length, 10);
   assert.ok(context.availableIngredientIds.has("rice"));
   assert.ok(context.ingredients.every(item => item.availableProducts.length > 0));
+});
+
+test("el catálogo v2 de las tres cadenas valida y sus precios pendientes no entran al contexto", async () => {
+  const catalog = await loadProductCatalog({ catalogPath: "data/research/canasta-fuentes-oficiales-2026-12-04/products-v2.json" });
+  const defaultContext = buildProductContext(catalog);
+  const exploratoryContext = buildProductContext(catalog, { allowUnreviewedIngredientMappings: true });
+
+  assert.equal(catalog.schemaVersion, 2);
+  assert.equal(defaultContext.ingredients.length, 0);
+  assert.equal(exploratoryContext.ingredients.length, catalog.ingredients.length);
+  assert.equal(exploratoryContext.catalogReviewStatus, "pending");
+  assert.equal(exploratoryContext.priceGuidanceAvailable, false);
+  assert.ok(exploratoryContext.ingredients.every(ingredient => ingredient.availableProducts.every(product =>
+    product.ingredientMatchStatus === "pending" && product.priceObservations.length === 0)));
+});
+
+test("el modo exploratorio genera borradores usando candidatos v2 y reporta que faltan precios aprobados", async () => {
+  let modelCall;
+  const service = createWeeklyPlanService({
+    env: {
+      NODE_ENV: "test",
+      PRODUCTS_CATALOG_PATH: "data/research/canasta-fuentes-oficiales-2026-12-04/products-v2.json",
+      ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS: "true"
+    },
+    modelGenerator: async call => {
+      modelCall = call;
+      return fakeModelOutput(call.input, call.input.productCatalog.ingredients[0].id);
+    }
+  });
+
+  const output = await service(scenarios[0].request);
+  assert.equal(modelCall.input.productCatalog.schemaVersion, 2);
+  assert.equal(modelCall.input.productCatalog.catalogReviewStatus, "pending");
+  assert.equal(modelCall.input.productCatalog.priceGuidanceAvailable, false);
+  assert.match(modelCall.instructions, /unreviewed exploratory candidates/);
+  assert.equal(output.catalogStatus.ingredientMappings, "pending");
+  assert.equal(output.catalogStatus.priceGuidanceAvailable, false);
+  assert.equal(output.recipeCatalog.recipes.length, 1);
+  assert.equal(output.recipeCatalog.recipes[0].reviewStatus, "draft");
+});
+
+test("el modo que permite correspondencias pendientes se bloquea en producción", () => {
+  assert.throws(() => createWeeklyPlanService({
+    env: { NODE_ENV: "production", ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS: "true" }
+  }), /no se permite en producción/);
 });
 
 test("si el catálogo no tiene precios, el contexto no inventa datos de costo", async () => {

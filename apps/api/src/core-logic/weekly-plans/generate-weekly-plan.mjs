@@ -191,15 +191,20 @@ async function readRecipeSchema() {
   }
 }
 
-export function createWeeklyPlanService({
-  catalogLoader = loadProductCatalog,
-  modelGenerator = generateStructuredPlan,
-  recipeSchemaLoader = readRecipeSchema
-} = {}) {
+export function createWeeklyPlanService(options = {}) {
+  const runtimeEnv = options.env || process.env;
+  const catalogLoader = options.catalogLoader || (() => loadProductCatalog({ catalogPath: runtimeEnv.PRODUCTS_CATALOG_PATH }));
+  const modelGenerator = options.modelGenerator || generateStructuredPlan;
+  const recipeSchemaLoader = options.recipeSchemaLoader || readRecipeSchema;
+  const allowUnreviewedIngredientMappings = runtimeEnv.ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS === "true";
+  if (allowUnreviewedIngredientMappings && runtimeEnv.NODE_ENV === "production") {
+    throw new Error("ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS no se permite en producción.");
+  }
+
   return async function generateWeeklyPlan(rawRequest) {
     const request = validateWeeklyPlanRequest(rawRequest);
     const [catalog, recipeSchema] = await Promise.all([catalogLoader(), recipeSchemaLoader()]);
-    const productContext = buildProductContext(catalog);
+    const productContext = buildProductContext(catalog, { allowUnreviewedIngredientMappings });
     if (!productContext.ingredients.length) throw new NoUsableProductsError();
 
     const structuredSchema = makeWeeklyOutputSchema(recipeSchema, request);
@@ -231,7 +236,11 @@ export function createWeeklyPlanService({
         dayName: DAY_NAMES[item.dayIndex],
         mealType: item.mealType,
         recipeId: item.recipeId
-      }))
+      })),
+      catalogStatus: {
+        ingredientMappings: productContext.catalogReviewStatus,
+        priceGuidanceAvailable: productContext.priceGuidanceAvailable
+      }
     };
   };
 }

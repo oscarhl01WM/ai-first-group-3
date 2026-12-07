@@ -46,7 +46,7 @@ function validFormat(value, format) {
 }
 
 const SUPPORTED_KEYWORDS = new Set([
-  "$schema", "$id", "$defs", "$ref", "title", "type", "const", "enum", "oneOf",
+  "$schema", "$id", "$defs", "$ref", "title", "type", "const", "enum", "oneOf", "allOf", "if", "then", "else",
   "required", "properties", "additionalProperties", "items", "minItems", "maxItems",
   "uniqueItems", "minLength", "minimum", "exclusiveMinimum", "format"
 ]);
@@ -61,7 +61,9 @@ function assertSupportedSchema(schema, path = "$") {
     if (!SUPPORTED_KEYWORDS.has(key)) throw new Error("Unsupported JSON Schema keyword " + key + " at " + path + ".");
     if (key === "properties" || key === "$defs") {
       for (const [childKey, childSchema] of Object.entries(value)) assertSupportedSchema(childSchema, path + "." + key + "." + childKey);
-    } else if (key === "items" || key === "oneOf") {
+    } else if (key === "items" || key === "oneOf" || key === "allOf") {
+      assertSupportedSchema(value, path + "." + key);
+    } else if (key === "if" || key === "then" || key === "else") {
       assertSupportedSchema(value, path + "." + key);
     }
   }
@@ -83,6 +85,16 @@ function visit(value, schema, rootSchema, path, errors) {
     }).length;
     if (matchingBranches !== 1) errors.push(path + " must match exactly one allowed schema");
     return;
+  }
+
+  if (schema.allOf) {
+    schema.allOf.forEach(branch => visit(value, branch, rootSchema, path, errors));
+  }
+  if (schema.if) {
+    const conditionErrors = [];
+    visit(value, schema.if, rootSchema, path, conditionErrors);
+    const branch = conditionErrors.length === 0 ? schema.then : schema.else;
+    if (branch) visit(value, branch, rootSchema, path, errors);
   }
 
   if (schema.type) {

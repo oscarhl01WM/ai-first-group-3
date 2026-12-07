@@ -23,15 +23,17 @@ The product definition is documented in [docs/product-context.md](docs/product-c
 - docs/architecture.md — architecture and design.
 - docs/plans/mvp-planning.md — approved implementation plan and decision gates.
 - docs/decisions/ — not created yet; do not record an ADR here until the team approves the location.
-- apps/web/ — dependency-free frontend prototype; no production API is implemented.
+- apps/web/ — dependency-free frontend prototype; its experimental planner calls the local API, while the observed-price explorer uses a one-time data snapshot.
+- apps/api/ — local Node.js native HTTP endpoint for LLM-generated draft weekly plans; no persistence, live retailer scraper, or production deployment is implemented.
 - data/mock/ — synthetic recipe/product fixtures and v1 JSON Schemas; see its README before changing data shapes.
+- data/research/canasta-fuentes-oficiales-2026-12-04/ — one-time public-site product/price snapshots from three supermarket chains; matches and observations remain pending review.
 - .agents/skills/ — repository workflows and their `SKILL.md` instructions.
 
-The supplied monorepo example also names package.json, bun.lock, apps/api, and packages/contracts. These are not present. The approved plan treats API and shared contracts as target or conditional structure; do not choose the unresolved stack or initialize a package manager without the M0 decision. The frontend prototype uses no package manager.
+The supplied monorepo example also names package.json, bun.lock, and packages/contracts. These are not present. The approved plan treats shared contracts and the production API host/runtime as target or conditional structure; the current local API uses Node.js built-in HTTP and `fetch`, without a package manager. This prototype does not settle production hosting or persistence decisions.
 
 ## Development and validation commands
 
-From the repository root, the README documents `python3 -m http.server 8000` (or Ruby WEBrick as a fallback) to serve the static frontend at `http://localhost:8000/apps/web/`. No automated validation scripts, package manifest, lockfile, or API source are present. Do not assume a production framework or API runtime until the team decides.
+From the repository root, run `python3 -m http.server 8000` (or Ruby WEBrick as a fallback) to serve the frontend at `http://localhost:8000/apps/web/`. For local LLM generation, follow the environment setup in README.md and run `node apps/api/src/server.mjs` in a second terminal. Run the API contract tests with `node --test-isolation=none --test apps/api/test/weekly-plans.test.mjs`. No package manifest or lockfile is present. The v2 research snapshot is not a live scraper; tests must not contact retailer websites.
 
 ## Conventions and source of truth
 
@@ -50,7 +52,7 @@ Resolve and record the following through the M0 decision process in the approved
 
 - **Product behavior:** confirm weekday selection and acceptable recipe repetition; the supported restriction labels and ingredient-tag review process; whether appliance availability is an input; and the budget basis, ranking, substitution rules, and expected behavior for no-match or incomplete-price cases. The current plan proposes one supermarket branch and whole-package checkout cost, with no pantry-stock credit for the week.
 - **Catalog and prices:** select candidate supermarkets/branches and verify source terms, access, rights, coverage, collection method, and update cadence before automation. Set the reviewed seed-data coverage and freshness policy. The plan's proposed fresh (≤7 days), stale (>7–30 days), and unavailable (>30 days) thresholds are illustrative and unvalidated; promotions may expire earlier.
-- **Architecture and operations:** choose the frontend and API stacks, decide whether shared contracts are needed, and select the API host and managed PostgreSQL provider. Choose migration and connection tooling, operational owner, backup retention, recovery objectives, hosting budget, latency/uptime targets, access controls, and data residency.
+- **Architecture and operations:** choose the production frontend/API stacks, decide whether shared contracts are needed, and select the API host and managed PostgreSQL provider. The local LLM prototype uses Node.js built-in HTTP and `fetch`; this does not decide the production host/runtime. Choose migration and connection tooling, operational owner, backup retention, recovery objectives, hosting budget, latency/uptime targets, access controls, and data residency.
 - **Privacy and success criteria:** agree data deletion/retention rules for durable catalog and source records, privacy-minimized handling of restriction inputs and pilot analytics, and whether to adopt or revise the proposed pilot targets. Durable plan history remains outside the MVP unless separately approved.
 - **Decision tracking:** select the source-of-truth location for M0 decisions and assign named owners to the four plan roles.
 

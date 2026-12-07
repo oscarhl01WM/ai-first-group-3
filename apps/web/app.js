@@ -14,6 +14,7 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character =>
 const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const mealNames = { breakfast: 'Desayuno', lunch: 'Almuerzo', dinner: 'Cena' };
 let dataPromise;
+const WEEKLY_PLANS_ENDPOINT = 'http://127.0.0.1:3000/api/weekly-plans';
 
 function updateOccasionCount() {
   const days = form.querySelectorAll('input[name="weekday"]:checked').length;
@@ -66,14 +67,12 @@ form.querySelectorAll('input[name="weekday"], input[name="mealType"]').forEach(i
 
 async function loadData() {
   if (!dataPromise) dataPromise = Promise.all([
-    fetch('../../data/mock/recipes.json', {cache: 'no-store'}),
-    fetch('../../data/research/canasta-fuentes-oficiales-2026-12-04/products-v2.json', {cache: 'no-store'}),
-    fetch('../../data/mock/products.json', {cache: 'no-store'})
+    fetch('../../data/research/canasta-fuentes-oficiales-2026-12-04/products-v2.json', {cache: 'no-store'})
   ]).then(async responses => {
     if (responses.some(response => !response.ok)) throw new Error('No se pudieron cargar los datos.');
-    const documents = await Promise.all(responses.map(response => response.json()));
-    if (documents[0].schemaVersion !== 1 || documents[1].schemaVersion !== 2 || documents[2].schemaVersion !== 1) throw new Error('La versión de los datos no es compatible.');
-    return documents;
+    const [products] = await Promise.all(responses.map(response => response.json()));
+    if (products.schemaVersion !== 2) throw new Error('La versión del catálogo de precios no es compatible.');
+    return products;
   }).catch(error => { dataPromise = null; throw error; });
   return dataPromise;
 }
@@ -104,7 +103,7 @@ function renderPriceCatalog(products, ingredientId) {
 async function initializePriceCatalog() {
   const select = document.querySelector('#price-ingredient');
   try {
-    const [, products] = await loadData();
+    const products = await loadData();
     const ingredients = [...products.ingredients].sort((a,b) => a.name.localeCompare(b.name, 'es'));
     select.innerHTML = ingredients.map(item => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`).join('');
     select.disabled = false;
@@ -117,30 +116,6 @@ async function initializePriceCatalog() {
 }
 
 initializePriceCatalog();
-
-function recipeFitsDiet(recipe, diet) {
-  if (diet === 'none') return true;
-  const tags = recipe.dietaryTags || [];
-  return diet === 'vegan' ? tags.includes('vegan') : tags.includes('vegetarian');
-}
-
-function selectRecipes(catalog, diet, occasions) {
-  const usage = new Map();
-  const selectedByDay = new Map();
-  return occasions.map(occasion => {
-    const candidates = catalog.recipes.filter(recipe => recipe.mealTypes.includes(occasion.mealType) && recipeFitsDiet(recipe, diet));
-    if (!candidates.length) return { ...occasion, recipe: null };
-    const sameDayIds = selectedByDay.get(occasion.dayIndex) || new Set();
-    const available = candidates.filter(recipe => !sameDayIds.has(recipe.id));
-    const pool = available.length ? available : candidates;
-    pool.sort((a,b) => (usage.get(a.id) || 0) - (usage.get(b.id) || 0) || a.id.localeCompare(b.id));
-    const recipe = pool[0];
-    usage.set(recipe.id, (usage.get(recipe.id) || 0) + 1);
-    sameDayIds.add(recipe.id);
-    selectedByDay.set(occasion.dayIndex, sameDayIds);
-    return { ...occasion, recipe };
-  });
-}
 
 function collectNeeds(plan, people) {
   const needs = new Map();
@@ -160,22 +135,21 @@ function purchaseFormat(item) {
   return `Precio por kg · ${amount(item.purchasedAmount)} g estimados`;
 }
 
-function renderPlan({catalog, products, plan, needs, stores, budget, people, days, mealTypes, ingredientById, cartonKg}) {
+function renderPlan({products, plan, needs, stores, budget, people, days, mealTypes, ingredientById, cartonKg, catalogStatus}) {
   const complete = stores.filter(store => !store.missing.length).sort((a,b) => a.subtotal-b.subtotal);
   const best = complete[0];
   const listStore = best || stores[0];
   const mealCount = plan.length;
   const status = best ? (best.subtotal <= budget ? 'El estimado está dentro del presupuesto' : 'El estimado supera el presupuesto') : 'Comparación incompleta';
   const message = best ? (best.subtotal <= budget ? `Quedarían aproximadamente ${money(budget-best.subtotal)} de tu presupuesto semanal de ${money(budget)}.` : `El estimado supera tu presupuesto semanal por ${money(best.subtotal-budget)}.`) : 'No podemos comparar el presupuesto hasta contar con todos los datos necesarios.';
-  const repeats = new Set(plan.filter(x => x.recipe).map(x => x.recipe.id)).size < mealCount;
   const planByDay = days.map(dayIndex => ({day: dayNames[dayIndex], meals: plan.filter(item => item.dayIndex === dayIndex)}));
   const usesEggs = [...needs.values()].some(item => item.ingredientId === 'egg' && item.unit === 'count');
 
-  results.innerHTML = `<div class="eyebrow">02 / TU PLAN SEMANAL DE EJEMPLO</div><h2>¡A la mesa!</h2><p class="results-intro">${days.length} ${days.length === 1 ? 'día' : 'días'} · ${mealTypes.length} ${mealTypes.length === 1 ? 'tipo de comida' : 'tipos de comida'} por día · ${mealCount} ${mealCount === 1 ? 'comida' : 'comidas'} · ${people} ${people === 1 ? 'persona' : 'personas'} por comida · Presupuesto ${money(budget)}</p>
+  results.innerHTML = `<div class="eyebrow">02 / BORRADOR GENERADO CON IA</div><h2>¡A la mesa!</h2><p class="results-intro">${days.length} ${days.length === 1 ? 'día' : 'días'} · ${mealTypes.length} ${mealTypes.length === 1 ? 'tipo de comida' : 'tipos de comida'} por día · ${mealCount} ${mealCount === 1 ? 'comida' : 'comidas'} · ${people} ${people === 1 ? 'persona' : 'personas'} por comida · Presupuesto ${money(budget)}</p>
+    <div class="warning"><strong>Borrador exploratorio.</strong> Las recetas, los nombres de productos y sus correspondencias necesitan revisión humana. ${catalogStatus?.priceGuidanceAvailable ? 'La generación recibió observaciones de precio elegibles como guía.' : 'No había precios aprobados para guiar la generación; el presupuesto no está verificado por el modelo.'} La comparación inferior usa estimaciones provisionales del prototipo.</div>
     <div class="result-summary"><div><strong>${status}</strong><p>${message}</p></div><div><span class="badge">${best ? 'MENOR ESTIMADO COMPLETO' : 'COMPARACIÓN INCOMPLETA'}</span>${best ? `<p>${escapeHtml(best.name)} · <b>${money(best.subtotal)}</b>${best.stale ? ' · incluye precios antiguos' : ''}</p>` : ''}</div></div>
-    <p class="muted">Estimación con precios regulares observados en las páginas oficiales. Las recetas son ejemplos y las equivalencias de productos están pendientes de revisión; pueden variar marca, corte o variedad. Los artículos por peso se calculan con la cantidad requerida y su costo final depende del peso entregado. Los precios, promociones y disponibilidad pueden cambiar.</p>
+    <p class="muted">Estimación con precios regulares observados en una extracción puntual de sitios oficiales. Las recetas son borradores generados por IA y las equivalencias de productos están pendientes de revisión; pueden variar marca, corte o variedad. Los artículos por peso se calculan con la cantidad requerida y su costo final depende del peso entregado. Los precios, promociones y disponibilidad pueden cambiar.</p>
     ${usesEggs ? `<div class="weight-assumption"><label for="egg-carton-kg">Peso estimado de cada cartón de 30 huevos (kg)</label><p>Las tiendas publican el precio por kilo, pero no el peso del cartón. Ingresá una estimación para incluirlo en las tres tiendas.</p><div><input id="egg-carton-kg" type="number" min="0.01" max="5" step="0.01" inputmode="decimal" placeholder="Por ejemplo, 1.8" value="${Number.isFinite(cartonKg) ? cartonKg : ''}"><button id="recalculate-weight" type="button">Actualizar estimación</button></div><p id="egg-weight-error" class="field-error" hidden>Ingresá un peso mayor que cero y de hasta 5 kg.</p></div>` : ''}
-    ${repeats ? '<p class="warning">El catálogo de ejemplo tiene variedad limitada, por eso algunas recetas se repiten durante la semana.</p>' : ''}
     <h3>Tu calendario</h3><div class="weekly-grid">${planByDay.map(({day, meals}) => `<article class="day-card"><h4>${day}</h4>${meals.map(item => item.recipe ? `<section class="planned-meal"><span class="tag">${mealNames[item.mealType]} · ${item.recipe.minutes} min</span><h5>${escapeHtml(item.recipe.name)}</h5><p>${escapeHtml(item.recipe.description)}</p><details><summary>Ingredientes y preparación</summary><ul>${item.recipe.ingredients.map(ing => `<li>${escapeHtml(ingredientById[ing.ingredientId]?.name || ing.ingredientId)}: ${amount(ing.quantity.amount * people / item.recipe.baseServings)} ${unitLabel(ing.quantity.unit)}</li>`).join('')}</ul><ol>${item.recipe.instructions.map(step => `<li>${escapeHtml(step.text)}</li>`).join('')}</ol></details></section>` : '<p>No hay receta de ejemplo para esta comida y preferencia.</p>').join('')}</article>`).join('')}</div>
     <h3>Compará supermercados</h3><p class="results-intro">Se usan presentaciones de la misma cantidad o precios por kilogramo. Los paquetes fijos se compran completos; los productos por peso son aproximados. Solo se ordenan estimados completos.</p><div class="store-grid">${stores.map(store => `<article class="card store ${best && store.id === best.id ? 'best' : ''}"><span class="tag">${escapeHtml(store.branchName)}</span><h4>${escapeHtml(store.name)}</h4><span class="badge">${store.missing.length ? 'SUBTOTAL INCOMPLETO' : best && store.id === best.id ? 'MENOR ESTIMADO COMPLETO' : 'ESTIMADO COMPLETO'}</span><strong>${store.packages.length ? money(store.subtotal) : '—'}</strong><p>${store.missing.length ? `Faltan: ${store.missing.map(escapeHtml).join(', ')}. No se puede evaluar el presupuesto.` : store.subtotal <= budget ? `Dentro del presupuesto por ${money(budget-store.subtotal)}.` : `Supera el presupuesto por ${money(store.subtotal-budget)}.`}</p><p>${store.oldest ? `Precio más antiguo: ${date(store.oldest)}${store.stale ? ' · precio antiguo' : ''}` : 'Sin observaciones disponibles'}</p>${store.packages.length ? `<details><summary>Ver productos y costos</summary>${store.packages.map(item => `<div class="catalog-item"><strong>${escapeHtml(ingredientById[item.ingredientId]?.name || item.ingredientId)}: ${escapeHtml(item.product.name)}</strong><p>${observedPrice(item.product, item.observation)} · ${date(item.observation.capturedAt)}</p><p>${escapeHtml(purchaseFormat(item))} · estimado ${money(item.cost)}</p>${sourceLink(item.observation.sourceUrl)}</div>`).join('')}</details>` : ''}</article>`).join('')}</div>
     <h3>Lista de compras semanal</h3><p class="results-intro">${listStore ? `Productos para ${escapeHtml(listStore.name)}. ` : ''}Los sobrantes de los artículos vendidos por peso se desconocen.</p><div class="table-scroll"><table class="list"><thead><tr><th>INGREDIENTE</th><th>SE USA</th><th>FORMATO</th><th>COMPRÁS</th><th>SOBRA</th><th>COSTO ESTIMADO</th></tr></thead><tbody>${[...needs.values()].map(required => { const item = listStore?.packages.find(entry => entry.ingredientId === required.ingredientId && entry.unit === required.unit); return `<tr><td>${escapeHtml(ingredientById[required.ingredientId]?.name || required.ingredientId)}</td><td>${amount(required.amount)} ${unitLabel(required.unit)}</td><td>${item ? escapeHtml(purchaseFormat(item)) : 'Sin estimación'}</td><td>${item ? `${amount(item.purchasedAmount)} ${unitLabel(required.unit)}${item.product.saleType === 'variable-weight' && item.unit === 'g' ? ' estimados' : ''}` : '—'}</td><td>${item && item.leftoverAmount !== null ? `${amount(item.leftoverAmount)} ${unitLabel(required.unit)}` : '—'}</td><td>${item ? money(item.cost) : '—'}</td></tr>`; }).join('')}</tbody></table></div><p class="muted">El total incluye paquetes fijos completos y cantidades estimadas para productos por peso; no descuenta lo que ya tengás en casa.</p>`;
@@ -209,20 +183,37 @@ form.addEventListener('submit', async event => {
   const mealTypes = [...form.querySelectorAll('input[name="mealType"]:checked')].map(input => input.value);
   if (!mealTypes.length) { document.querySelector('#meal-type-error').hidden = false; return; }
   document.querySelector('#meal-type-error').hidden = true;
-  const occasions = days.flatMap(dayIndex => mealTypes.map(mealType => ({dayIndex, mealType})));
   results.hidden = false;
-  results.innerHTML = '<p>Preparando tu plan semanal de ejemplo…</p>';
+  results.innerHTML = '<p>Generando recetas costarricenses con el catálogo local…</p>';
   try {
-    const [catalog, products, mockProducts] = await loadData();
-    const ingredientById = Object.fromEntries(mockProducts.ingredients.map(item => [item.id, item]));
-    const eligibleCatalog = {...catalog, recipes: catalog.recipes.filter(recipe => recipeFitsDiet(recipe, diet))};
-    const plan = selectRecipes(eligibleCatalog, diet, occasions);
+    const products = await loadData();
+    let response;
+    try {
+      response = await fetch(WEEKLY_PLANS_ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          weeklyBudget: budget,
+          peoplePerMeal: people,
+          days,
+          mealTypes,
+          dietaryPreference: diet === 'none' ? 'omnivore' : diet
+        })
+      });
+    } catch {
+      throw new Error('No se pudo conectar con la API local. Iniciá el backend con OPENAI_API_KEY configurada y volvé a intentarlo.');
+    }
+    const generated = await response.json();
+    if (!response.ok) throw new Error(generated.error?.message || 'La API no pudo generar el plan.');
+    const recipeById = new Map(generated.recipeCatalog.recipes.map(recipe => [recipe.id, recipe]));
+    const plan = generated.schedule.map(slot => ({...slot, recipe: recipeById.get(slot.recipeId) || null}));
+    const ingredientById = Object.fromEntries(products.ingredients.map(item => [item.id, item]));
     const needs = collectNeeds(plan, people);
-    currentPlanContext = {catalog, products, plan, needs, budget, people, days, mealTypes, ingredientById};
+    currentPlanContext = {products, plan, needs, budget, people, days, mealTypes, ingredientById, catalogStatus: generated.catalogStatus};
     updatePlan(NaN);
     results.scrollIntoView({behavior:'smooth'});
   } catch (error) {
-    results.innerHTML = '<div class="warning">No pudimos cargar los datos. Abrí el prototipo mediante el servidor local indicado en el README y volvé a intentarlo.</div>';
+    results.innerHTML = `<div class="warning"><strong>No pudimos generar el plan.</strong><p>${escapeHtml(error.message || 'Revisá la API y el catálogo local.')}</p></div>`;
     results.scrollIntoView({behavior:'smooth'});
   }
 });
