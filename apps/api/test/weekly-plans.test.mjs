@@ -111,6 +111,43 @@ test("el modo exploratorio genera borradores usando candidatos v2 y reporta que 
   assert.equal(output.recipeCatalog.recipes[0].reviewStatus, "draft");
 });
 
+test("el esquema de salida restringe ingredientId y unidades a lo disponible en el catálogo", async () => {
+  let modelCall;
+  const service = createWeeklyPlanService({
+    modelGenerator: async call => {
+      modelCall = call;
+      return fakeModelOutput(call.input);
+    }
+  });
+  await service(scenarios[0].request);
+
+  const recipeSchema = modelCall.schema.$defs.recipe;
+  const ingredientSchema = modelCall.schema.$defs.recipeIngredient.properties;
+  assert.deepEqual(ingredientSchema.ingredientId.enum, modelCall.input.productCatalog.ingredients.map(ingredient => ingredient.id));
+  assert.deepEqual(modelCall.schema.$defs.quantity.properties.unit.enum, [...new Set(modelCall.input.productCatalog.ingredients.map(ingredient => ingredient.canonicalUnit))]);
+  assert.equal(recipeSchema.properties.dietaryTags.maxItems, 0);
+});
+
+test("rechaza salchichon en un plan vegetariano", async () => {
+  const service = createWeeklyPlanService({
+    env: {
+      NODE_ENV: "test",
+      PRODUCTS_CATALOG_PATH: "data/research/canasta-fuentes-oficiales-2026-12-04/products-v2.json",
+      ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS: "true"
+    },
+    modelGenerator: async call => {
+      const output = fakeModelOutput(call.input, "salchichon");
+      output.recipeCatalog.recipes[0].dietaryTags = ["vegetarian"];
+      return output;
+    }
+  });
+
+  await assert.rejects(
+    () => service({ ...scenarios[0].request, dietaryPreference: "vegetarian" }),
+    error => error.name === "InvalidGeneratedPlanError" && error.issues.some(issue => issue.includes("no es compatible con la preferencia solicitada"))
+  );
+});
+
 test("el modo que permite correspondencias pendientes se bloquea en producción", () => {
   assert.throws(() => createWeeklyPlanService({
     env: { NODE_ENV: "production", ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS: "true" }

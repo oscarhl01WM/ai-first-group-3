@@ -22,13 +22,13 @@ The local recipe-generation API uses Node.js built-in HTTP and `fetch`; it adds 
 
 ```powershell
 $env:OPENAI_API_KEY = "your-key"
-$env:OPENAI_MODEL = "gpt-4o-mini"
+$env:OPENAI_MODEL = "gpt-6-luna"
 $env:PRODUCTS_CATALOG_PATH = "data/research/canasta-fuentes-oficiales-2026-12-04/products-v2.json"
 $env:ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS = "true"
 node apps/api/src/server.mjs
 ```
 
-`OPENAI_MODEL` is optional and defaults to `gpt-4o-mini`. Keep `OPENAI_API_KEY` in the server environment; do not put it in frontend files. `PRODUCTS_CATALOG_PATH` accepts the v1 or v2 JSON catalog and defaults to the synthetic v1 `data/mock/products.json`. `ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS=true` is for local exploration only and is refused when `NODE_ENV=production`; it lets draft generation use the pending product-to-ingredient mappings in the v2 snapshot. The snapshot is a one-time extraction, not a live or scheduled scraper. Its 164 price observations and all ingredient matches are pending review, so the API deliberately sends no prices to the model. The budget is therefore only a general prompt, not a verified constraint. Generated recipes stay synthetic drafts and require human review.
+`OPENAI_MODEL` is optional and defaults to `gpt-6-luna`. Keep `OPENAI_API_KEY` in the server environment; do not put it in frontend files. `PRODUCTS_CATALOG_PATH` accepts the v1 or v2 JSON catalog and defaults to the synthetic v1 `data/mock/products.json`. `ALLOW_UNREVIEWED_INGREDIENT_MAPPINGS=true` is for local exploration only and is refused when `NODE_ENV=production`; it lets draft generation use the pending product-to-ingredient mappings in the v2 snapshot. The snapshot is a one-time extraction, not a live or scheduled scraper. Its 164 price observations and all ingredient matches are pending review, so the API deliberately sends no prices to the model. The budget is therefore only a general prompt, not a verified constraint. Generated recipes stay synthetic drafts and require human review.
 
 The endpoint is `POST http://127.0.0.1:3000/api/weekly-plans`. The static planner calls it from `http://localhost:8000/apps/web/`. Its JSON body contains `weeklyBudget`, `peoplePerMeal`, `days` (integer indices 0 Monday through 6 Sunday), `mealTypes`, and `dietaryPreference`. It returns `recipeCatalog` (a document matching `recipes.schema.json`), `schedule` entries linking `dayIndex`, `dayName`, `mealType`, and `recipeId`, and `catalogStatus` describing review and price-guidance availability. The UI can estimate a basket afterward using the provisional snapshot, but the LLM does not calculate a total cost or guarantee that the plan fits the budget.
 

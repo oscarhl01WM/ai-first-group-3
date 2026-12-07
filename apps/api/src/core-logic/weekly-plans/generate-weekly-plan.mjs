@@ -12,7 +12,7 @@ const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../
 const RECIPE_SCHEMA_PATH = resolve(REPOSITORY_ROOT, "data/mock/recipes.schema.json");
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-const VEGETARIAN_EXCLUSIONS = /\b(chicken|pollo|beef|res|carne|pork|cerdo|ham|jamon|bacon|tocino|sausage|salchicha|chorizo|fish|pescado|atun|salmon|sardina|marisco|camaron|shrimp|meat|turkey|pavo|lamb|cordero|duck|pato|anchovy|anchoa|octopus|pulpo)\b/;
+const VEGETARIAN_EXCLUSIONS = /\b(chicken|pollo|beef|res|carne|pork|cerdo|ham|jamon|bacon|tocino|sausage|salchicha|salchichon|chorizo|fish|pescado|atun|salmon|sardina|marisco|camaron|shrimp|meat|turkey|pavo|lamb|cordero|duck|pato|anchovy|anchoa|octopus|pulpo)\b/;
 const VEGAN_EXCLUSIONS = /\b(eggs?|huevos?|cheese|quesos?|milk|leches?|dairy|lacteos?|mantequillas?|butter|cream|cremas?|yogurts?|yogures?|honey|miel)\b/;
 
 export class InvalidGeneratedPlanError extends Error {
@@ -38,13 +38,17 @@ function normalizeText(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-function makeWeeklyOutputSchema(recipeSchema, request) {
+function makeWeeklyOutputSchema(recipeSchema, request, productContext) {
   const compatibleSchema = toStructuredOutputSchema(recipeSchema);
   const recipeProperties = compatibleSchema.properties;
   recipeProperties.isSynthetic = { type: "boolean", enum: [true] };
   const recipeItemSchema = compatibleSchema.$defs.recipe;
   recipeItemSchema.properties.reviewStatus = { type: "string", enum: ["draft"] };
   recipeItemSchema.properties.mealTypes.items.enum = request.mealTypes;
+  const recipeIngredientSchema = compatibleSchema.$defs.recipeIngredient;
+  recipeIngredientSchema.properties.ingredientId.enum = productContext.ingredients.map(ingredient => ingredient.id);
+  compatibleSchema.$defs.quantity.properties.unit.enum = [...new Set(productContext.ingredients.map(ingredient => ingredient.canonicalUnit))];
+  if (request.dietaryPreference === "omnivore") recipeItemSchema.properties.dietaryTags.maxItems = 0;
   recipeProperties.recipes.minItems = request.days.length * request.mealTypes.length;
   recipeProperties.recipes.maxItems = request.days.length * request.mealTypes.length;
 
@@ -138,6 +142,12 @@ function validatePlanRules(output, request, productContext) {
       if (!ingredientMatchesDiet(ingredient, request.dietaryPreference)) {
         issues.push(path + ".ingredients[" + ingredientIndex + "] no es compatible con la preferencia solicitada.");
       }
+      if (request.dietaryPreference === "omnivore" && recipe.dietaryTags.includes("vegetarian") && !ingredientMatchesDiet(ingredient, "vegetarian")) {
+        issues.push(path + " declara vegetarian pero incluye un ingrediente de origen animal.");
+      }
+      if (request.dietaryPreference === "omnivore" && recipe.dietaryTags.includes("vegan") && !ingredientMatchesDiet(ingredient, "vegan")) {
+        issues.push(path + " declara vegan pero incluye un ingrediente incompatible.");
+      }
     }
 
     const steps = recipe.instructions.map(step => step.step);
@@ -207,7 +217,7 @@ export function createWeeklyPlanService(options = {}) {
     const productContext = buildProductContext(catalog, { allowUnreviewedIngredientMappings });
     if (!productContext.ingredients.length) throw new NoUsableProductsError();
 
-    const structuredSchema = makeWeeklyOutputSchema(recipeSchema, request);
+    const structuredSchema = makeWeeklyOutputSchema(recipeSchema, request, productContext);
     const modelOutput = await modelGenerator({
       instructions: RECIPE_GENERATOR_SYSTEM_PROMPT,
       input: buildModelInput(request, productContext),
