@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 If Python 3 is unavailable, Ruby with WEBrick can be used instead: `ruby --disable-gems -run -e httpd . -p 8000`.
 
-Open `http://localhost:8000/apps/web/`. Serve the repository root so the page can load the recipe fixtures and the v2 observed-price JSON; opening the HTML directly with `file://` cannot load the data. The planner compares provisional regular-price estimates, counting fixed packages in full and pricing variable-weight items by the required weight. The actual weight and checkout cost can differ. When recipes require eggs, enter an estimated weight for the 30-egg carton; otherwise its price per kilogram cannot be converted to a carton price and the comparison remains incomplete. Observations remain ineligible for production estimates. Inputs are kept only in the page session. Data contracts and JSON Schemas are documented in [data/mock](data/mock/README.md).
+Open `http://localhost:8000/apps/web/`. Serve the repository root so the page can load the recipe fixtures and the v2 observed-price JSON; opening the HTML directly with `file://` cannot load the data. The planner compares provisional regular-price estimates, counting fixed packages in full and pricing variable-weight items by the required weight. The actual weight and checkout cost can differ. When recipes require eggs, the prototype uses the provisional assumption of 1.8 kg per 30-egg carton to estimate its cost from the price per kilogram; the actual carton weight and cost may vary. Observations remain ineligible for production estimates. Inputs are kept only in the page session. Data contracts and JSON Schemas are documented in [data/mock](data/mock/README.md).
 
 ## Local recipe-generation API
 
