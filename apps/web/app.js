@@ -13,6 +13,7 @@ const observedMoney = n => new Intl.NumberFormat('es-CR', {style: 'currency', cu
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
 const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const mealNames = { breakfast: 'Desayuno', lunch: 'Almuerzo', dinner: 'Cena' };
+const EGG_CARTON_WEIGHT_KG = 1.8;
 let dataPromise;
 const WEEKLY_PLANS_ENDPOINT = 'http://127.0.0.1:3000/api/weekly-plans';
 
@@ -149,28 +150,17 @@ function renderPlan({products, plan, needs, stores, budget, people, days, mealTy
     <div class="warning"><strong>Borrador exploratorio.</strong> Las recetas, los nombres de productos y sus correspondencias necesitan revisión humana. ${catalogStatus?.priceGuidanceAvailable ? 'La generación recibió observaciones de precio elegibles como guía.' : 'No había precios aprobados para guiar la generación; el presupuesto no está verificado por el modelo.'} La comparación inferior usa estimaciones provisionales del prototipo.</div>
     <div class="result-summary"><div><strong>${status}</strong><p>${message}</p></div><div><span class="badge">${best ? 'CANASTA SEMANAL COMPLETA MÁS ECONÓMICA' : 'COMPARACIÓN INCOMPLETA'}</span>${best ? `<p>${escapeHtml(best.name)} · <b>${money(best.subtotal)}</b>${best.stale ? ' · incluye precios antiguos' : ''}</p>` : ''}</div></div>
     <p class="muted">Estimación con precios regulares observados en una extracción puntual de sitios oficiales. Las recetas son borradores generados por IA y las equivalencias de productos están pendientes de revisión; pueden variar marca, corte o variedad. Los artículos por peso se calculan con la cantidad requerida y su costo final depende del peso entregado. Los precios, promociones y disponibilidad pueden cambiar.</p>
-    ${usesEggs ? `<div class="weight-assumption"><label for="egg-carton-kg">Peso estimado de cada cartón de 30 huevos (kg)</label><p>Las tiendas publican el precio por kilo, pero no el peso del cartón. Ingresá una estimación para incluirlo en las tres tiendas.</p><div><input id="egg-carton-kg" type="number" min="0.01" max="5" step="0.01" inputmode="decimal" placeholder="Por ejemplo, 1.8" value="${Number.isFinite(cartonKg) ? cartonKg : ''}"><button id="recalculate-weight" type="button">Actualizar estimación</button></div><p id="egg-weight-error" class="field-error" hidden>Ingresá un peso mayor que cero y de hasta 5 kg.</p></div>` : ''}
+    ${usesEggs ? '<div class="weight-assumption"><strong>Supuesto provisional para estimar huevos</strong><p>Usamos 1,8 kg por cartón de 30 huevos para estimar el costo. El peso real puede variar.</p></div>' : ''}
     <h3>Tu calendario</h3><div class="weekly-grid">${planByDay.map(({day, meals}) => `<article class="day-card"><h4>${day}</h4>${meals.map(item => item.recipe ? `<section class="planned-meal"><span class="tag">${mealNames[item.mealType]} · ${item.recipe.minutes} min</span><h5>${escapeHtml(item.recipe.name)}</h5><p>${escapeHtml(item.recipe.description)}</p><details><summary>Ingredientes y preparación</summary><ul>${item.recipe.ingredients.map(ing => `<li>${escapeHtml(ingredientById[ing.ingredientId]?.name || ing.ingredientId)}: ${amount(ing.quantity.amount * people / item.recipe.baseServings)} ${unitLabel(ing.quantity.unit)}</li>`).join('')}</ul><ol>${item.recipe.instructions.map(step => `<li>${escapeHtml(step.text)}</li>`).join('')}</ol></details></section>` : '<p>No hay receta de ejemplo para esta comida y preferencia.</p>').join('')}</article>`).join('')}</div>
     <h3>Compará supermercados</h3><p class="results-intro">Se usan presentaciones de la misma cantidad o precios por kilogramo. Los paquetes fijos se compran completos; los productos por peso son aproximados. Solo se ordenan estimados completos.</p><div class="store-grid">${stores.map(store => `<article class="card store ${best && store.id === best.id ? 'best' : ''}"><span class="tag">${escapeHtml(store.branchName)}</span><h4>${escapeHtml(store.name)}</h4><span class="badge">${store.missing.length ? 'SUBTOTAL INCOMPLETO' : best && store.id === best.id ? 'CANASTA SEMANAL COMPLETA MÁS ECONÓMICA' : 'ESTIMADO COMPLETO'}</span><strong>${store.packages.length ? money(store.subtotal) : '—'}</strong><p>${store.missing.length ? `Faltan: ${store.missing.map(escapeHtml).join(', ')}. No se puede evaluar el presupuesto.` : store.subtotal <= budget ? `Dentro del presupuesto por ${money(budget-store.subtotal)}.` : `Supera el presupuesto por ${money(store.subtotal-budget)}.`}</p><p>${store.oldest ? `Precio más antiguo: ${date(store.oldest)}${store.stale ? ' · precio antiguo' : ''}` : 'Sin observaciones disponibles'}</p>${store.packages.length ? `<details><summary>Ver productos y costos</summary>${store.packages.map(item => `<div class="catalog-item"><strong>${escapeHtml(ingredientById[item.ingredientId]?.name || item.ingredientId)}: ${escapeHtml(item.product.name)}</strong><p>${observedPrice(item.product, item.observation)} · ${date(item.observation.capturedAt)}</p><p>${escapeHtml(purchaseFormat(item))} · estimado ${money(item.cost)}</p>${sourceLink(item.observation.sourceUrl)}</div>`).join('')}</details>` : ''}</article>`).join('')}</div>
     <h3>Lista de compras semanal</h3><p class="results-intro">${listStore ? `Productos para ${escapeHtml(listStore.name)}. ` : ''}Los sobrantes de los artículos vendidos por peso se desconocen.</p><div class="table-scroll"><table class="list"><thead><tr><th>INGREDIENTE</th><th>SE USA</th><th>FORMATO</th><th>COMPRÁS</th><th>SOBRA</th><th>COSTO ESTIMADO</th></tr></thead><tbody>${[...needs.values()].map(required => { const item = listStore?.packages.find(entry => entry.ingredientId === required.ingredientId && entry.unit === required.unit); return `<tr><td>${escapeHtml(ingredientById[required.ingredientId]?.name || required.ingredientId)}</td><td>${amount(required.amount)} ${unitLabel(required.unit)}</td><td>${item ? escapeHtml(purchaseFormat(item)) : 'Sin estimación'}</td><td>${item ? `${amount(item.purchasedAmount)} ${unitLabel(required.unit)}${item.product.saleType === 'variable-weight' && item.unit === 'g' ? ' estimados' : ''}` : '—'}</td><td>${item && item.leftoverAmount !== null ? `${amount(item.leftoverAmount)} ${unitLabel(required.unit)}` : '—'}</td><td>${item ? money(item.cost) : '—'}</td></tr>`; }).join('')}</tbody></table></div><p class="muted">El total incluye paquetes fijos completos y cantidades estimadas para productos por peso; no descuenta lo que ya tengás en casa.</p>`;
 }
 
 let currentPlanContext;
-function updatePlan(cartonKg) {
+function updatePlan() {
   const context = currentPlanContext;
-  const stores = compareStores(context.products, context.needs, context.plan.every(item => item.recipe), context.ingredientById, cartonKg);
-  renderPlan({...context, stores, cartonKg});
-  document.querySelector('#recalculate-weight')?.addEventListener('click', () => {
-    const field = document.querySelector('#egg-carton-kg');
-    const value = Number(field.value);
-    if (!field.value || !Number.isFinite(value) || value <= 0 || value > 5) {
-      document.querySelector('#egg-weight-error').hidden = false;
-      field.focus();
-      return;
-    }
-    updatePlan(value);
-    document.querySelector('#egg-carton-kg')?.focus({preventScroll:true});
-  });
+  const stores = compareStores(context.products, context.needs, context.plan.every(item => item.recipe), context.ingredientById, EGG_CARTON_WEIGHT_KG);
+  renderPlan({...context, stores});
 }
 
 form.addEventListener('submit', async event => {
@@ -210,7 +200,7 @@ form.addEventListener('submit', async event => {
     const ingredientById = Object.fromEntries(products.ingredients.map(item => [item.id, item]));
     const needs = collectNeeds(plan, people);
     currentPlanContext = {products, plan, needs, budget, people, days, mealTypes, ingredientById, catalogStatus: generated.catalogStatus};
-    updatePlan(NaN);
+    updatePlan();
     results.scrollIntoView({behavior:'smooth'});
   } catch (error) {
     results.innerHTML = `<div class="warning"><strong>No pudimos generar el plan.</strong><p>${escapeHtml(error.message || 'Revisá la API y el catálogo local.')}</p></div>`;
